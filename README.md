@@ -14,7 +14,9 @@
 
 **Telegram botunuzu gelir kaynağına dönüştüren hazır şablon — tek bir Python dosyasında.**
 
-Bu depo Telegram botunuzu [MGRAM](https://mgram.biz/tr?utm_source=github&utm_medium=telegram-bot-para-kazanma&utm_campaign=tr&utm_content=lead) reklam ağına bağlar. Bot cevap vermeden önce **sponsor görevleri** gösterir (kanala katıl, botu başlat) — bu zorunlu aboneliktir; faydalı bir cevaptan sonra kısa bir **Reply Ad** gösterir. **Her yerleşimden %70** sizindir, ilk kullanıcıdan itibaren, ödemeler USDT ile. MGRAM yanıt vermezse veya görev yoksa kullanıcı devam eder — botunuz asla bozulmaz.
+Bu depo Telegram botunuzu [MGRAM](https://mgram.biz/tr?utm_source=github&utm_medium=telegram-bot-para-kazanma&utm_campaign=tr&utm_content=lead) reklam ağına bağlar. Bot cevap vermeden önce **sponsor görevleri** gösterir (kanala katıl, botu başlat) — bu zorunlu aboneliktir; faydalı bir cevaptan sonra kısa bir **Reply Ad** gösterir. **Her yerleşimden %70** sizindir, ödemeler USDT ile: sponsor görevleri bot onaylandıktan hemen sonra çalışır (10 canlı kullanıcıdan itibaren), Reply Ads ise 50 kullanıcıdan itibaren çalışır. MGRAM yanıt vermezse veya görev yoksa kullanıcı devam eder — botunuz asla bozulmaz.
+
+**Kod yazmıyor musunuz?** Botunuzu token'ıyla @mgram'a bağlayın, gerisini MGRAM yapar: reklamverenleri bulur, reklamları denetler ve botun kullanıcılarına gösterir. Kod yazmazsınız, botta hiçbir şeyi değiştirmezsiniz: [nasıl çalışır](https://mgram.biz/tr/kod-yazmadan-telegram-bot-para-kazanma?utm_source=github&utm_medium=telegram-bot-para-kazanma&utm_campaign=tr&utm_content=nocode).
 
 ## İçindekiler
 
@@ -30,15 +32,17 @@ Bu depo Telegram botunuzu [MGRAM](https://mgram.biz/tr?utm_source=github&utm_med
 | Adım | Kullanıcının gördüğü | API isteği |
 |:---:|---|---|
 | 1 | Botunuza yazar | — |
-| 2 | Sponsor butonları ve «✅ Kontrol et» | `POST /tasks` |
+| 2 | Sponsor butonları ve «Kontrol et» | `POST /tasks` |
 | 3 | «Kontrol et»e basar — erişim açılır | `POST /tasks/check` |
 | 4 | Botunuzun cevabı | — |
 | 5 | Botunuzdan kısa bir reklam | `POST /reply-ads/show` |
 
+API adım adım nasıl çalışır (İngilizce): [Telegram bot monetization API](https://mgram.biz/en/blog/telegram-bot-monetization-api?utm_source=github&utm_medium=telegram-bot-para-kazanma&utm_campaign=tr&utm_content=apiguide).
+
 ## Hızlı başlangıç
 
 1. Botunuzu [@mgram](https://t.me/mgram?start=add_token-gh_t_tr) üzerinden bağlayın — @BotFather'dan token gönderin (mesaj hemen silinir).
-2. @mgram'da: **bot istatistikleri → Settings → API access** — anahtarı kopyalayın.
+2. @mgram'da: **My resources** → botunuz → **Tasks API for your bot users ›** → **API key and docs ›** — anahtarı kopyalayın.
 3. Çalıştırın:
 
 ```bash
@@ -61,9 +65,9 @@ await gate.show_ad(message)  # faydalı cevaptan sonra reklam
 
 | Format | Bot büyüklüğü | Size ödenen |
 |---|---|---|
-| Sponsor görevleri | ilk kullanıcıdan | Telegram'ın onayladığı her abonelik veya başlatma için |
-| Reply Ads | 50 kullanıcıdan | teslim edilen her 1.000 gösterim için |
-| Toplu mesaj (@mgram'da açılır) | 50 kullanıcıdan | teslim edilen her mesaj için |
+| Sponsor görevleri | 10 canlı kullanıcıdan, onaydan hemen sonra | Telegram'ın onayladığı her abonelik veya başlatma için |
+| Reply Ads (@mgram'da açılır) | 50 kullanıcıdan | teslim edilen her 1.000 gösterim için |
+| Toplu mesaj (@mgram'da ayarlanır) | 50 kullanıcıdan | teslim edilen her mesaj için |
 
 Güncel ücretler: [mgram.biz/tr/telegram-bot-para-kazanma](https://mgram.biz/tr/telegram-bot-para-kazanma?utm_source=github&utm_medium=telegram-bot-para-kazanma&utm_campaign=tr&utm_content=rates). Çiftlik hesaplar ve tekrarlar asla ödenmez. Bugün kampanyaların çoğu Rusça konuşan reklamverenlerden gelir.
 
@@ -94,7 +98,7 @@ CryptoBot'a veya TON ağında USDT olarak, belge gerekmez.
 </details>
 <details><summary><b>Büyük bir bot gerekir mi?</b></summary>
 
-Hayır: sponsor görevleri ilk kullanıcıdan itibaren çalışır.
+Hayır. Onay için en az 10 canlı kullanıcı gerekir; sponsor görevleri onaydan hemen sonra çalışır, Reply Ads ve toplu mesajlar 50 kullanıcıdan itibaren başlar.
 
 </details>
 
